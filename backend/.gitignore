@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+uploads/*
+!uploads/.gitkeep
+logs/
+*.log
+# local backups written by the course-removal script (contain database records)
+course-backup-*.json

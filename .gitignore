@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables & Secrets (CRITICAL: NEVER COMMIT SECRETS)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+*/.env
+*/.env.*
+!*/.env.example
+
+# Production builds
+dist/
+build/
+*/dist/
+*/build/
+
+# Uploads & User Generated Content
+uploads/*
+!uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local DB backups from one-time seed/wipe scripts
+backend/backups/
+
+# Assistant / AI tool outputs
+Claude outputs/
+
+
+# Payment audit / migration backups (contain raw payment ids — never commit)
+backend/payment-backup-*.json
+backend/payments-backup*.json
+backend/report.json
+
+# old Olympiad record cleanup: dry-run reports, execution audit and recovery archives (contain student data)
+cleanup-output/
+old-olympiad-archive-*/

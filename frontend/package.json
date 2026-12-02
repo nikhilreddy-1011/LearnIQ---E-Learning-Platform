@@ -1,0 +1,41 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:e2e:media": "playwright test -c playwright.media.config.ts",
+    "test:e2e:live": "playwright test -c playwright.live.config.ts",
+    "test:unit": "node --experimental-strip-types --test tests-unit/*.test.ts",
+    "test:headers": "node scripts/verify-security-headers.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "autoprefixer": "^10.5.5",
+    "postcss": "^8.5.28",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.2"
+  },
+  "dependencies": {
+    "@heygen/liveavatar-web-sdk": "^0.0.19",
+    "@mediapipe/tasks-vision": "1.0.1",
+    "@types/node": "^26.5.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "axios": "^1.20.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.43.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-hot-toast": "^2.6.0",
+    "react-router-dom": "^7.18.3",
+    "recharts": "^3.10.1",
+    "socket.io-client": "^4.8.3"
+  }
+}
