@@ -22,7 +22,7 @@
 - **Gamification & Analytics**:
   - Daily learning streaks (🔥 streak tracker), points, and achievement badges.
   - Visual charts of attendance, quiz averages, and syllabus completion.
-- **Seamless Checkout**: Multi-mode payment gateway (UPI, QR code, Cards, Net Banking) with instant receipt generation.
+- **Seamless Checkout**: Multi-mode payment gateway (UPI, QR code, Cards, Net Banking, wallets) with instant receipt generation.
 
 ### 👩‍🏫 For Teachers
 - **Teacher Command Center**: Overview of enrolled students, active courses, scheduled live sessions, and assignment submissions.
