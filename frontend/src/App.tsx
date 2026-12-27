@@ -37,6 +37,8 @@ const LiveSessionPage = lazy(() => import('./pages/student/LiveSessionPage'));
 const LiveStageHarness = import.meta.env.VITE_PROCTOR_TEST_HOOKS === 'true' ? lazy(() => import('./pages/e2e/LiveStageHarness')) : null;
 const StudentProgress = lazy(() => import('./pages/student/StudentProgress'));
 const StudentPaymentsPage = lazy(() => import('./pages/student/StudentPaymentsPage'));
+const StudentInterviewsPage = lazy(() => import('./pages/student/StudentInterviewsPage'));
+const StudentDownloadsPage = lazy(() => import('./pages/student/StudentDownloadsPage'));
 const StudentLeaderboardPage = lazy(() => import('./pages/student/StudentLeaderboardPage'));
 const StudentExamsPage = lazy(() => import('./pages/student/StudentExamsPage'));
 const ExamTakerPage = lazy(() => import('./pages/student/ExamTakerPage'));
@@ -51,6 +53,10 @@ const StudentCertificatesPage = lazy(() => import('./pages/student/StudentCertif
 const ReferAndEarnPage = lazy(() => import('./pages/student/ReferAndEarnPage'));
 const SubscriptionPage = lazy(() => import('./pages/student/SubscriptionPage'));
 const SubscriptionSuccessPage = lazy(() => import('./pages/student/SubscriptionResultPage').then(m => ({ default: m.SubscriptionSuccessPage })));
+const SpecialCoursesPage = lazy(() => import('./pages/student/SpecialCoursesPage'));
+const SpecialCourseOrderPage = lazy(() => import('./pages/student/SpecialCourseOrderPage'));
+const SpecialCourseEnrollmentPage = lazy(() => import('./pages/student/SpecialCourseEnrollmentPage'));
+const AdminSpecialCourses = lazy(() => import('./pages/admin/AdminSpecialCourses'));
 const SubscriptionFailedPage = lazy(() => import('./pages/student/SubscriptionResultPage').then(m => ({ default: m.SubscriptionFailedPage })));
 
 // Teacher pages
@@ -85,11 +91,12 @@ const AdminOlympiadExamManagement = lazy(() => import('./pages/admin/AdminOlympi
 const AdminInterviews = lazy(() => import('./pages/admin/AdminInterviews'));
 const AdminInterviewSchedule = lazy(() => import('./pages/admin/AdminInterviewSchedule'));
 const AdminEngineering = lazy(() => import('./pages/admin/AdminEngineering'));
+const AdminNotifications = lazy(() => import('./pages/admin/AdminNotifications'));
 const AdminReferEarn = lazy(() => import('./pages/admin/AdminReferEarn'));
 
 // Loading fallback
 const PageLoader: React.FC = () => (
-  <div className="min-h-screen bg-page flex items-center justify-center">
+  <div className="min-h-screen bg-page flex items-center justify-center" role="status">
     <div className="text-center">
       <div className="w-12 h-12 border-3 border-brand-primary/30 border-t-brand-primary rounded-full animate-spin mx-auto mb-3" />
       <p className="text-text-muted text-sm">Loading...</p>
@@ -146,6 +153,8 @@ const AppRoutes: React.FC = () => (
       <Route path="/courses" element={COURSES_ENABLED ? <CoursesPage /> : <Navigate to="/" replace />} />
       <Route path="/courses/:id" element={COURSES_ENABLED ? <CourseDetailPage /> : <Navigate to="/" replace />} />
       <Route path="/live-sessions" element={<LiveSessionsListPage />} />
+      {/* January 2027 2-Week Courses: public listing (no WhatsApp links); a signed-in student gets the full page */}
+      <Route path="/special-courses" element={<SpecialCoursesPage />} />
       {LiveStageHarness && <Route path="/__e2e/live-stage" element={<LiveStageHarness />} />}
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
@@ -288,6 +297,16 @@ const AppRoutes: React.FC = () => (
           <ReferAndEarnPage />
         </ProtectedRoute>
       } />
+      <Route path="/student/interviews" element={
+        <ProtectedRoute roles={['student']}>
+          <StudentInterviewsPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/student/downloads" element={
+        <ProtectedRoute roles={['student']}>
+          <StudentDownloadsPage />
+        </ProtectedRoute>
+      } />
       <Route path="/student/subscription" element={
         <ProtectedRoute roles={['student']}>
           <SubscriptionPage />
@@ -301,6 +320,21 @@ const AppRoutes: React.FC = () => (
       <Route path="/student/subscription/failed" element={
         <ProtectedRoute roles={['student']}>
           <SubscriptionFailedPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/student/special-courses" element={
+        <ProtectedRoute roles={['student']}>
+          <SpecialCoursesPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/student/special-courses/order/:orderId" element={
+        <ProtectedRoute roles={['student']}>
+          <SpecialCourseOrderPage />
+        </ProtectedRoute>
+      } />
+      <Route path="/student/special-courses/enrollments/:id" element={
+        <ProtectedRoute roles={['student']}>
+          <SpecialCourseEnrollmentPage />
         </ProtectedRoute>
       } />
       <Route path="/student/quizzes" element={<Navigate to="/student/exams" replace />} />
@@ -447,9 +481,19 @@ const AppRoutes: React.FC = () => (
           <LiveSessionPage adminMode />
         </ProtectedRoute>
       } />
+      <Route path="/admin/notifications" element={
+        <ProtectedRoute roles={['admin']}>
+          <AdminNotifications />
+        </ProtectedRoute>
+      } />
       <Route path="/admin/payments" element={
         <ProtectedRoute roles={['admin']}>
           <AdminPayments />
+        </ProtectedRoute>
+      } />
+      <Route path="/admin/special-courses" element={
+        <ProtectedRoute roles={['admin']}>
+          <AdminSpecialCourses />
         </ProtectedRoute>
       } />
       <Route path="/admin/olympiad" element={
@@ -492,8 +536,8 @@ const AppRoutes: React.FC = () => (
       <Route path="*" element={
         <div className="min-h-screen bg-page flex items-center justify-center text-center p-4">
           <div>
-            <p className="text-8xl font-black gradient-text mb-4">404</p>
-            <h1 className="text-2xl font-bold text-text-primary mb-2">Page Not Found</h1>
+            <p className="text-6xl font-heading font-semibold text-brand-primary mb-3">404</p>
+            <h1 className="page-title mb-1">Page not found</h1>
             <p className="text-text-secondary mb-6">The page you're looking for doesn't exist.</p>
             <a href="/" className="btn-primary">Go Home</a>
           </div>
@@ -520,13 +564,13 @@ function App() {
                 border: '1px solid var(--border-subtle)',
                 borderRadius: '12px',
                 fontSize: '14px',
-                boxShadow: 'var(--shadow-soft)',
+                boxShadow: '0 8px 30px rgb(31 40 97 / 0.18)',
               },
               success: {
-                iconTheme: { primary: '#4ADE9A', secondary: '#fff' },
+                iconTheme: { primary: '#1FA97D', secondary: '#fff' },
               },
               error: {
-                iconTheme: { primary: '#FF8FA3', secondary: '#fff' },
+                iconTheme: { primary: '#B4281C', secondary: '#fff' },
               },
             }}
           />
